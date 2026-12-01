@@ -54,7 +54,7 @@ export class MonitorPage {
       return;
     }
 
-    this.api.get<unknown>('tools/monitor', undefined, { APIKEY: apiKey }).subscribe({
+    this.api.post<unknown>('tools/monitor', { APIKEY: apiKey }).subscribe({
       next: (response) => {
         this.computers.set(this.normalize(response));
         this.updatedAt.set(new Date());
