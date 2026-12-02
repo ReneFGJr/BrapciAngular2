@@ -1,17 +1,17 @@
 <div class="markdown-wrapper">
   <div class="markdown-toolbar">
-    @if (articleId != null && articleId !== '') {
-      <button
-        type="button"
+    @if (processingUrl()) {
+      <a
         class="markdown-process-btn"
-        [disabled]="fullText.pending()"
+        [href]="processingUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
         (click)="onProcessFullText()"
         aria-label="Processar texto completo (NLM)"
         title="Processar texto completo (NLM)"
       >
         <span aria-hidden="true">&#9881;</span>
-      </button>
-      <span role="status">{{ fullText.message() }}</span>
+      </a>
     }
   </div>
 

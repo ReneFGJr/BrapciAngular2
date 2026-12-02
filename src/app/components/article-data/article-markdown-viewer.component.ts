@@ -1,18 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, computed, inject, signal } from '@angular/core';
-import { FullTextProcessingService } from '../../core/services/full-text-processing.service';
+import { Component, EventEmitter, Input, Output, computed, signal } from '@angular/core';
 
 @Component({
   selector: 'app-article-markdown-viewer',
   standalone: true,
   imports: [CommonModule],
-  providers: [FullTextProcessingService],
   templateUrl: './article-markdown-viewer.component.html',
   styleUrl: './article-markdown-viewer.component.scss',
 })
 export class ArticleMarkdownViewerComponent {
-  readonly fullText = inject(FullTextProcessingService);
-
   @Input()
   set markdown(value: string) {
     this.markdownText.set(typeof value === 'string' ? value : '');
@@ -25,8 +21,12 @@ export class ArticleMarkdownViewerComponent {
   readonly markdownText = signal('');
   readonly renderedHtml = computed(() => this.renderMarkdown(this.markdownText()));
 
+  processingUrl(): string {
+    const id = String(this.articleId ?? '').trim();
+    return id ? `https://cip.brapci.inf.br/tools/nlp/fulltext/${encodeURIComponent(id)}` : '';
+  }
+
   onProcessFullText(): void {
-    this.fullText.process(this.articleId);
     this.processFullText.emit();
   }
 

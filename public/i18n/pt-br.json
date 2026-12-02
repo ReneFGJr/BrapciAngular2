@@ -534,7 +534,7 @@
     "proceedingKicker": "Anais de eventos",
     "noCover": "Imagem nao disponivel",
     "sections": {
-      "label": "Sessão",
+      "label": "Seção",
       "title": "Sessões"
     },
     "authors": {
@@ -543,7 +543,7 @@
       "profile": "Ver Perfil"
     },
     "meta": {
-      "journal": "Revista",
+      "journal": "Publicação",
       "year": "Ano",
       "doi": "DOI",
       "language": "Idioma"
