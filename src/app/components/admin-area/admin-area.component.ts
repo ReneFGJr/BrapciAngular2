@@ -4,16 +4,19 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { BrapciApiService } from '../../core/services/brapci-api.service';
+import { FullTextProcessingService } from '../../core/services/full-text-processing.service';
 
 export type AdminAction = 'delete' | 'edit' | 'translate' | 'process';
 
 @Component({
   selector: 'app-admin-area',
   imports: [TranslateModule],
+  providers: [FullTextProcessingService],
   templateUrl: './admin-area.component.html',
   styleUrl: './admin-area.component.scss',
 })
 export class AdminAreaComponent {
+  readonly fullText = inject(FullTextProcessingService);
   private readonly authService = inject(AuthService);
   private readonly brapciApiService = inject(BrapciApiService);
   private readonly router = inject(Router);
@@ -30,6 +33,7 @@ export class AdminAreaComponent {
   readonly isAdmin = computed(() => this.currentUser()?.role === 'admin');
 
   selectAction(action: AdminAction): void {
+    if (action === 'process') this.fullText.process(this.recordId());
     this.actionSelected.emit(action);
   }
 

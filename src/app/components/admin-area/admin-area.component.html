@@ -2,17 +2,16 @@
   <section class="admin-area" aria-labelledby="admin-area-title">
     <div class="admin-area__actions" [class.admin-area__actions--edit-only]="editOnly()">
       @if (!editOnly()) {
-      <a
+      <button
+        type="button"
         class="admin-action admin-action--bot"
-        [href]="'https://cip.brapci.inf.br/tools/nlp/fulltext/' + recordId()"
-        target="_blank"
-        rel="noopener noreferrer"
+        [disabled]="fullText.pending()"
         [attr.aria-label]="'adminArea.actions.process' | translate"
         [attr.title]="'adminArea.actions.process' | translate"
         (click)="selectAction('process')"
       >
         <i class="bi bi-robot" aria-hidden="true"></i>
-      </a>
+      </button>
       }
 
       @if (!editOnly()) {
@@ -65,6 +64,7 @@
         </button>
       }
     </div>
+    <span role="status">{{ fullText.message() }}</span>
     @if (deleteError()) {
       <p class="alert alert-danger mt-2 mb-0" role="alert">{{ deleteError() }}</p>
     }
