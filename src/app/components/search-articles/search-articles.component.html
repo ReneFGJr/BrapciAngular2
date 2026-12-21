@@ -23,6 +23,23 @@
             placeholder="{{ 'search.input' | translate }}"
           ></textarea>
           <button type="submit" class="btn btn-primary" [disabled]="loading()">
+            @if (decoration() === 'hat') {
+              <svg class="holiday hat" viewBox="0 0 120 90" aria-hidden="true">
+                <path fill="#df1838" d="M8 50Q66 -12 94 9Q111 22 110 66L91 62L81 38L89 74Z"/>
+                <path fill="#a90c2d" d="M53 51Q77 49 82 24L90 74Z"/>
+                <path fill="#ff5362" d="M23 42Q53 12 78 11Q52 19 35 44Z"/>
+                <rect x="6" y="36" width="92" height="21" rx="10" fill="white" transform="rotate(19 6 36)"/>
+                <circle cx="105" cy="68" r="13" fill="white"/>
+              </svg>
+            } @else if (decoration() === 'fireworks') {
+              <svg class="holiday fireworks" viewBox="0 0 120 90" aria-hidden="true">
+                @for (position of ['translate(35 54)', 'translate(85 33)', 'translate(81 68) scale(.6)']; track position) {
+                  <g [attr.transform]="position">
+                    <path d="M0 -12V-29 M6 -10L13 -22 M10 -6L25 -15 M12 0H25 M10 6L25 15 M6 10L13 22 M0 12V29 M-6 10L-13 22 M-10 6L-25 15 M-12 0H-25 M-10 -6L-25 -15 M-6 -10L-13 -22"/>
+                  </g>
+                }
+              </svg>
+            }
             <span *ngIf="!loading()">{{ 'search.button' | translate }}</span>
             <span *ngIf="loading()" class="d-inline-flex align-items-center gap-2">
               <span

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../core/services/auth.service';
 import { BasketService } from '../../core/services/basket.service';
@@ -28,6 +28,28 @@ import { SearchResultComponent } from '../search-result/search-result.component'
   styleUrl: './search-articles.component.scss',
 })
 export class SearchArticlesComponent {
+  readonly decoration = signal<'hat' | 'fireworks' | null>(null);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly holidaySchedule = afterNextRender(() => {
+    const fireworksStart = Date.parse('2026-12-31T00:00:00-03:00');
+    const end = Date.parse('2027-01-06T00:00:00-03:00');
+    let timeout: number | undefined;
+    const update = () => {
+      const now = Date.now();
+      if (now >= end) {
+        this.decoration.set(null);
+        return;
+      }
+      const christmas = now < fireworksStart;
+      this.decoration.set(christmas ? 'hat' : 'fireworks');
+      const next = christmas ? fireworksStart : end;
+      timeout = window.setTimeout(update, Math.min(next - now, 86_400_000));
+    };
+    update();
+    this.destroyRef.onDestroy(() => window.clearTimeout(timeout));
+  });
+
   public loadingImg: string = '/assets/img/loading.svg';
   private readonly basketService = inject(BasketService);
   private readonly brapciApiService = inject(BrapciApiService);
